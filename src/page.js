@@ -3,6 +3,8 @@ import { ARCHES, icone, illustration } from './dessins.js';
 import { duree, pluriel } from './outils.js';
 
 export const SITE = 'Et rappelle';
+// Change à chaque mise en ligne, pour que les navigateurs ne gardent pas l'ancien style.
+const VERSION = process.env.RENDER_GIT_COMMIT?.slice(0, 8) ?? Date.now();
 
 export const CATEGORIES = {
   preche: { chemin: 'preches', nom: 'Prêches', seul: 'Prêche', aide: 'Écouter un rappel' },
@@ -24,18 +26,19 @@ export function page({ titre, description, compte, chemin = '', scripts = [], ad
 <meta name="description" content="${description || 'Prêches, récitations, tarawih, explications de sourates et quiz. Gratuit et ouvert à tous.'}">
 <meta name="theme-color" content="#123f5a">
 ${admin && html`<meta name="robots" content="noindex">`}
-<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/icone.svg?v=${VERSION}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png?v=${VERSION}">
 <link rel="stylesheet" href="/polices/atkinson-hyperlegible/latin-400.css">
 <link rel="stylesheet" href="/polices/atkinson-hyperlegible/latin-700.css">
 <link rel="stylesheet" href="/polices/amiri/arabic-400.css">
-<link rel="stylesheet" href="/site.css">
-<script src="/site.js"></script>
-${scripts.map((s) => html`<script src="/${s}" defer></script>`)}
+<link rel="stylesheet" href="/site.css?v=${VERSION}">
+<script src="/site.js?v=${VERSION}"></script>
+${scripts.map((s) => html`<script src="/${s}?v=${VERSION}" defer></script>`)}
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete cadre">
-<a class="marque" href="/">${SITE}</a>
+<a class="marque" href="/"><img src="/logo.svg?v=${VERSION}" alt="" width="1079" height="922">${SITE}</a>
 <button type="button" class="taille" data-taille hidden>Agrandir le texte</button>
 <nav class="menu" aria-label="Menu principal">${MENU.map(([lien, dessin, nom]) => html`<a href="${lien}"${(lien === '/' ? chemin === '/' : chemin.startsWith(lien)) && html` aria-current="page"`}>${icone(dessin)}<span>${nom}</span></a>`)}</nav>
 </header>
