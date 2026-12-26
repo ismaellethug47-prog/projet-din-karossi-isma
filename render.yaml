@@ -1,0 +1,17 @@
+# Lu par Render pour créer le site (offre gratuite). Les valeurs « sync: false » sont demandées à la création.
+services:
+  - type: web
+    name: et-rappelle
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /sante
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: CODE_ADMIN
+        generateValue: true
