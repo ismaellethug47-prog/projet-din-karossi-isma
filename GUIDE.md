@@ -70,7 +70,7 @@ Pour dépasser 10 Go plus tard, ajoutez `R2_LIMITE_GO`, par exemple `40`. Au tar
 | Neon | 1 Go de base | Large pour les textes, quiz et comptes : les fichiers n'y sont pas |
 | Cloudflare R2 | 10 Go de fichiers | Les liens Google Drive ne comptent pas |
 
-Limites relevées le 26 décembre 2026 chez [Render](https://render.com/docs/free), [Neon](https://neon.com/pricing) et [Cloudflare](https://developers.cloudflare.com/r2/pricing/).
+Limites relevées le 26 décembre 2026 chez [Render](https://render.com/docs/free), [Neon](https://neon.com/pricing) et [Cloudflare](https://developers.cloudflare.com/r2/platform/pricing/).
 
 ## Avant d'ouvrir au public
 
